@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Media & render outputs
+*.mp3
+*.wav
+*.mp4
+*.mov
+*.mkv
+qa_report/
+frames/
+dist/
+output/
+
+# OS
+.DS_Store
+Thumbs.db
