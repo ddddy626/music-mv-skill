@@ -8,11 +8,12 @@
 
 ## 核心特色
 
-- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕。
+- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕（Codex 默认集成 AccurateScribe 自动字幕）。
 - **严格 6 步交互式引导**：每一步先沟通确认再执行，绝不闷头跑完浪费时间与 Token。
-- **防角色漂移架构**：强制将主角封装为独立代码模块（`character.js`），所有镜头复用同一角色资产。
-- **开箱即用的辅助脚本**：内置音频 BPM / 节拍 / 段落结构分析脚本与成片 LUFS 响度 / 静止帧 / 歌词对齐自动质检脚本。
-- **完整排错与学风格能力**：内置 3 种最适合代码绘制的爆款画风、3 种丝滑转场方案、参考视频风格迁移流程，以及 5 大常见成片毛病修复清单。
+- **先立剧再分镜的强剧情叙事**：融合 `screenwriting-skills`、`drama-skills` 与 `ai-film-skills` 规范，新增 **4A 短剧剧本 (`script.md`) → 4B 因果分镜 (`storyboard.md`)**，强制「因此/但是」因果链、贯穿道具弧线、反应镜头与**静音测试（Mute Test）**，告别散装歌词插画。
+- **精细分层骨骼与高清防模糊引擎**：融合 `svg-character-animation`（`OpenMontageInc`）、`hyperframes` 与 `remotion` 规范，角色采用分层关节枢轴（`svgOrigin`）与次级摆动；严禁低分画布小数缩放、保证主角占屏比与原生 1080p / 高精整数倍像素锐度。
+- **开箱即用的辅助脚本**：内置音频 BPM / 节拍 / 段落结构分析脚本与成片 LUFS 响度 / 静止帧 / 歌词对齐 / **拉普拉斯锐度防模糊** 4 合 1 自动质检脚本。
+- **完整排错与学风格能力**：内置 3 种高效果代码画风、3 种丝滑转场方案、参考视频风格迁移流程，以及 **7 大常见成片毛病**修复清单。
 
 ---
 
@@ -22,22 +23,25 @@
 启动 Skill（检查歌曲与字幕）
    │
    ▼
-第 1 步：理解音乐 ──► 转写 lyrics.srt + 检索解读 + librosa 测 BPM/节拍 ──► 输出 song.md（用户核对）
+第 1 步：理解音乐 ──► 复用/AccurateScribe/Whisper 获取 lyrics.srt + 检索解读 + BPM/节拍 ──► song.md（确认）
    │
    ▼
-第 2 步：定画风   ──► 3 种画风各出 1920×1080 样图（或解析 reference.mp4）──► 用户选定画风
+第 2 步：定画风   ──► 3 种高清画风各出 1920×1080 样图（或解析 reference.mp4）            ──► 选定画风
    │
    ▼
-第 3 步：画角色   ──► 封装独立模块 character.js + 输出三视图与表情表      ──► 用户确认造型
+第 3 步：画角色   ──► 分层骨骼/高精像素封装 character.js + 三视图与表情表                ──► 确认造型与清晰度
    │
    ▼
-第 4 步：剧本分镜 ──► 逐句歌词分镜 + 抽象歌词拆解 + 相邻镜头转场方案      ──► 输出 storyboard.md（用户确认）
+第 4A 步：立剧本  ──► 一句话故事核 + 贯穿道具弧线 + 因果链                               ──► script.md（确认）
    │
    ▼
-第 5 步：草图整片 ──► 先出关键帧总览 storyboard.png ──► 确认后渲染 mv.mp4 ──► FFmpeg 响度/字幕自动质检
+第 4B 步：拆分镜  ──► 逐镜因果与动作变化 + 反应镜头 + 转场方案 + 静音测试                ──► storyboard.md（确认）
    │
    ▼
-第 6 步：精修发布 ──► 对照 5 大毛病清单精准返修 ──► 截高清封面帧 & 发布前检查
+第 5 步：草图整片 ──► 先出关键帧总览 storyboard.png ──► 高清无模糊渲染 mv.mp4            ──► 响度/字幕/静止/锐度自动质检
+   │
+   ▼
+第 6 步：精修发布 ──► 对照 7 大毛病清单精准返修 ──► 截高清封面帧 & 发布前检查
 ```
 
 ---
@@ -46,17 +50,19 @@
 
 ```text
 音乐mv/
-├── SKILL.md                          # 核心 Skill 主控指令（分步交互状态机）
-├── README.md                         # 项目说明文档
-├── LICENSE                           # MIT 开源协议
+├── SKILL.md                                     # 核心 Skill 主控指令（分步交互状态机）
+├── README.md                                    # 项目说明文档
+├── LICENSE                                      # MIT 开源协议
 ├── .gitignore
 ├── references/
-│   ├── prompts-and-specs.md          # 6 步流程 + 学参考视频风格的完整结构化提示词
-│   ├── styles-and-transitions.md     # 3 种代码画风实现规范 & 3 种转场策略详解
-│   └── qa-and-polish.md              # 5 大常见毛病诊断修复手册 & 发布前检查清单
+│   ├── prompts-and-specs.md                     # 6 步流程 + 学参考视频风格的完整结构化提示词
+│   ├── story-and-scriptwriting.md               # 强剧情编剧法则：script.md、因果链、贯穿道具与静音测试
+│   ├── character-rig-and-hd-rendering.md        # SVG 分层骨骼 svgOrigin、高精像素与防模糊渲染铁律
+│   ├── styles-and-transitions.md                # 3 种高清代码画风实现规范 & 3 种转场策略详解
+│   └── qa-and-polish.md                         # 7 大常见毛病诊断修复手册 & 发布前检查清单
 └── scripts/
-    ├── analyze_audio.py              # BPM / 节拍点 / 段落能量 / 最后重音检测 + 可选 Whisper 转写
-    └── qa_check.py                   # FFmpeg 响度(LUFS)核验 / 每 0.5s 帧差静止检测 / 歌词抽帧核对
+    ├── analyze_audio.py                         # BPM / 节拍点 / 段落能量 / 最后重音检测 + 可选 Whisper 转写
+    └── qa_check.py                              # FFmpeg 响度(LUFS) / 静止帧差 / 歌词抽帧 / 拉普拉斯锐度质检
 ```
 
 ---
@@ -126,6 +132,15 @@ python scripts/analyze_audio.py song.mp3 --transcribe --whisper-model medium
 # 一键检测：响度 LUFS 对比 + 每 0.5 秒静止帧差检测 + 按歌词时间抽帧
 python scripts/qa_check.py --video mv.mp4 --audio song.mp3 --srt lyrics.srt --out-dir qa_report
 ```
+
+---
+
+## 融合参考的 GitHub 开源 Skill
+
+本 Skill 在角色精细骨骼绘制、高清防模糊渲染与强剧情可视化叙事方面吸收融合了以下开源社区实践：
+
+- **角色骨骼与代码视频渲染**：[`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes)、[`OpenMontageInc/OpenMontage`](https://github.com/OpenMontageInc/OpenMontage)（`svg-character-animation`：`svgOrigin` 关节枢轴与多部位表演）、[`Sunwood-ai-labs/hyperframes-motion-reel-skill`](https://github.com/Sunwood-ai-labs/hyperframes-motion-reel-skill)、[`remotion-dev/skills`](https://github.com/remotion-dev/skills)
+- **编剧结构与可视化导演分镜**：[`jtydhr88/screenwriting-skills`](https://github.com/jtydhr88/screenwriting-skills)、[`zenstory-ai/drama-skills`](https://github.com/zenstory-ai/drama-skills)、[`62656456/ai-film-skills`](https://github.com/62656456/ai-film-skills)
 
 ---
 
