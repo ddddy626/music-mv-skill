@@ -8,7 +8,7 @@
 
 ## 核心特色
 
-- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，直接从索要 MP3 开始。
+- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕。
 - **严格 6 步交互式引导**：每一步先沟通确认再执行，绝不闷头跑完浪费时间与 Token。
 - **防角色漂移架构**：强制将主角封装为独立代码模块（`character.js`），所有镜头复用同一角色资产。
 - **开箱即用的辅助脚本**：内置音频 BPM / 节拍 / 段落结构分析脚本与成片 LUFS 响度 / 静止帧 / 歌词对齐自动质检脚本。
@@ -19,7 +19,7 @@
 ## 完整制作流程
 
 ```text
-启动 Skill（直接索要 song.mp3）
+启动 Skill（检查歌曲与字幕）
    │
    ▼
 第 1 步：理解音乐 ──► 转写 lyrics.srt + 检索解读 + librosa 测 BPM/节拍 ──► 输出 song.md（用户核对）
@@ -98,7 +98,13 @@
 
 > 「使用 **音乐mv** skill，帮我做一支音乐 MV」
 
-Agent 将立即从**向你索要 MP3 歌曲文件**开始，带你一步步完成全部制作。
+Agent 先检查歌曲和字幕，只询问缺失的素材。
+
+### Codex 自动生成字幕
+
+连接 **AccurateScribe.ai – Transcribe** 后，Codex 在需要新字幕时自动打开字幕生成窗口。请在窗口内选择或拖入歌曲，插件无法直接读取聊天附件。生成完成后，可让 Codex 取回并保存为 `lyrics.srt`。窗口打不开时可使用 [AccurateScribe 网页](https://accuratescribe.ai/transcribe)。
+
+已有匹配字幕时默认复用。希望音频留在本机时，请指定“仅本地转写”。此时使用本地 Whisper。节拍分析和渲染仍需本地音频。
 
 ---
 

@@ -9,7 +9,7 @@
 ```xml
 <role>你是 MV 的音乐分析师。</role>
 <task>分析工作目录中的 [song.mp3]：
-1. 使用 Whisper 将歌词转写为带时间轴的字幕 lyrics.srt；如果目录中已有 lyrics.srt 则直接使用
+1. 按 SKILL.md 第 1.2 步获取 lyrics.srt。先复用匹配字幕。Codex 新建字幕时默认自动调用 AccurateScribe 的 subtitle_generator，遵守仅本地偏好。其他环境或插件不可用时可用 Whisper。
 2. 使用网络搜索检索这首歌的歌词解读、乐评和听众评论，归纳出 3-5 种主流理解，逐条附上来源链接
 3. 综合上述理解，概括歌曲的主题与情绪走向（标明情绪在哪起、在哪落）
 4. 使用 librosa 测出 BPM 与节拍点，标注前奏、主歌、副歌、停顿以及最后一个重音的时间点
