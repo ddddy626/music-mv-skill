@@ -1,0 +1,16 @@
+# 方法来源与适配
+
+以下十个项目提供设计思路。仓库内的说明与检查代码独立编写，没有捆绑第三方 Skill、角色、示例或运行时。无需联网下载这些仓库。不继承外部的菜单、强制确认、作者机器路径或模型要求。
+
+| 参考 | 落点 | 转化为本项目的动作 |
+|---|---|---|
+| [Art Director](https://github.com/stefanoferrao/art-director-skill/blob/main/art-director/SKILL.md) | 03、12 | 三维布光转为二维色稿、主光和缩略图焦点检查 |
+| [2D Character Design](https://github.com/claude-dev-suite/claude-dev-suite/blob/main/skills/gamedev/2d-art/character-design/SKILL.md) | 06 | 剪影半秒辨识、角色比例与性格步态 |
+| [Pixel Art Generator](https://github.com/mandrille/pixelart/blob/master/SKILL.md) | 07 | 等宽字符网格、图层和色板一致性 |
+| [Environment Art](https://github.com/omer-metin/skills-for-antigravity/blob/main/skills/environment-art/SKILL.md) | 08 | 角色定标、灰盒、生活痕迹和视觉层级 |
+| [Pixel Art](https://github.com/omer-metin/skills-for-antigravity/blob/main/skills/pixel-art/SKILL.md) | 03、07、08 | 色阶、像素簇、材质和轮廓 |
+| [Screenplay and Scene Writing](https://github.com/0xhughs/director-skills/blob/main/skills/screenplay-and-scene-writing/SKILL.md) | 04 | 目标、阻力、策略改变与离场画面 |
+| [Narrative Pacing and Subtext](https://github.com/lalulali/quill/blob/main/.agents/skills/narrative-pacing-and-subtext/SKILL.md) | 05 | 让掩饰与行为矛盾，给潜台词留时间 |
+| [Narrative Shot Director](https://github.com/NielRoxon/cinematic-director-skills/blob/main/narrative-shot-director/SKILL.md) | 09 | 比较不同机位与前景遮挡，验证空间关系 |
+| [Animator's Survival Kit](https://github.com/sumyunq/custom_skills/blob/master/skills/animatorsSurvivalKit/SKILL.md) | 10 | 视线先行、动作重量、预备与余动 |
+| [Helios Cartoon Short](https://github.com/BintzGavin/helios/blob/main/skills/guided/cartoon-short/SKILL.md) | 10、11 | 时间定位、独立种子与逐帧可重现 |

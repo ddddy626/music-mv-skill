@@ -1,71 +1,31 @@
 # 音乐mv (Music MV Agent Skill)
 
-一个**不限定 AI 模型**的交互式代码驱动音乐 MV 制作 Skill。
+主控调度 12 个可单独调用的制作模块。安装时保留整个仓库目录。可直接指定某个子目录里的 SKILL.md，也可以从[主控](SKILL.md)启动。兼容旧版脚本，默认本地转写。
 
-它不是传统“抽卡式” AI 视频生成器，而是引导你的 AI Coding Agent 通过**写代码逐帧绘制画面 + 踩音乐节拍 + 对齐歌词字幕 + 合成视频**的方式，一步一步向你提问、索取素材并确认阶段成果，直至做出一支完整、风格统一、角色不漂移的音乐 MV。
+## 制作顺序
 
----
+| 独立 Skill | 产物 |
+|---|---|
+| [01 音乐分析与字幕](./skills/01-music/SKILL.md) | song.md、lyrics.srt、节拍与段落时间表 |
+| [02 参考视频拆解](./skills/02-reference/SKILL.md) | style.md、分时段接触表或无视频时的风格假设 |
+| [03 美术总监](./skills/03-art-direction/SKILL.md) | ART_DIRECTION.md、关键段落色稿与小尺寸灰度对照 |
+| [04 故事编写](./skills/04-story/SKILL.md) | script.md、按场次编号的事件表 |
+| [05 情绪与潜台词](./skills/05-subtext/SKILL.md) | beats.md，列出场次、秒数、欲望、掩饰、破绽、选择和结果 |
+| [06 角色外观设计](./skills/06-character-design/SKILL.md) | cast.md、三视图与黑色剪影对照、角色 ID 表 |
+| [07 像素角色绘制](./skills/07-sprite/SKILL.md) | character.js、像素网格或分层路径、cast.png 与动作测试图 |
+| [08 场景环境设计](./skills/08-environment/SKILL.md) | sets.md、场景灰盒、分层背景及带角色比例的场景样图 |
+| [09 电影分镜导演](./skills/09-shot-direction/SKILL.md) | storyboard.md、cuts.json、全镜头草图 storyboard.png |
+| [10 人物演绎与动作](./skills/10-acting/SKILL.md) | acting.json、每角色连续动作试片、关键姿势表 |
+| [11 代码动画与渲染](./skills/11-render/SKILL.md) | renderAt(t) 或等价帧函数、逐镜样帧、mv.mp4、qa_summary.json、repeats.json |
+| [12 审美与交付验收](./skills/12-aesthetic-review/SKILL.md) | review.json、按镜头组织的证据、decision.json 和返工记录 |
 
-## 核心特色
+## 审美验收
 
-- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕（默认本地转写）。
-- **严格 6 步交互式引导**：默认逐步确认，也支持明确授权后全自动完成各阶段和质量检查。
-- **先立剧再分镜的强剧情叙事**：融合 `screenwriting-skills`、`drama-skills` 与 `ai-film-skills` 规范，新增 **4A 短剧剧本 (`script.md`) → 4B 因果分镜 (`storyboard.md`)**，强制「因此/但是」因果链、贯穿道具弧线、反应镜头与**静音测试（Mute Test）**，告别散装歌词插画。
-- **精细分层骨骼与高清防模糊引擎**：融合 `svg-character-animation`（`OpenMontageInc`）、`hyperframes` 与 `remotion` 规范，角色采用分层关节枢轴（`svgOrigin`）与次级摆动；严禁低分画布小数缩放、保证主角占屏比与原生 1080p / 高精整数倍像素锐度。
-- **开箱即用的辅助脚本**：内置音频 BPM / 节拍 / 段落结构分析脚本与成片 LUFS 响度 / 静止帧 / 歌词对齐 / **拉普拉斯锐度防模糊** 4 合 1 自动质检脚本。
-- **完整排错与学风格能力**：内置 3 种高效果代码画风、3 种丝滑转场方案、参考视频风格迁移流程，以及 **7 大常见成片毛病**修复清单。
+总分至少 85/100，七项各自达到满分的 75%。镜头缺证据、角色连续性未审核、存在画面复用或技术失败均不能通过。评分由实际审片者填写，脚本处理证据、门槛和返工清单。
 
----
+[运行示例、评分依据与回退规则](references/aesthetic-review.md) · [十个项目的方法映射](references/methods.md) · [原有制作细则](references/production-details.md)
 
-## 完整制作流程
-
-```text
-启动 Skill（检查歌曲与字幕）
-   │
-   ▼
-第 1 步：理解音乐 ──► 复用/本地 Whisper 获取 lyrics.srt + 检索解读 + BPM/节拍 ──► song.md（确认）
-   │
-   ▼
-第 2 步：定画风   ──► 3 种高清画风各出 1920×1080 样图（或解析 reference.mp4）            ──► 选定画风
-   │
-   ▼
-第 3 步：画角色   ──► 分层骨骼/高精像素封装 character.js + 三视图与表情表                ──► 确认造型与清晰度
-   │
-   ▼
-第 4A 步：立剧本  ──► 一句话故事核 + 贯穿道具弧线 + 因果链                               ──► script.md（确认）
-   │
-   ▼
-第 4B 步：拆分镜  ──► 逐镜因果与动作变化 + 反应镜头 + 转场方案 + 静音测试                ──► storyboard.md（确认）
-   │
-   ▼
-第 5 步：草图整片 ──► 先出关键帧总览 storyboard.png ──► 高清无模糊渲染 mv.mp4            ──► 响度/字幕/静止/锐度自动质检
-   │
-   ▼
-第 6 步：精修发布 ──► 对照 7 大毛病清单精准返修 ──► 截高清封面帧 & 发布前检查
-```
-
----
-
-## 目录结构
-
-```text
-音乐mv/
-├── SKILL.md                                     # 核心 Skill 主控指令（分步交互状态机）
-├── README.md                                    # 项目说明文档
-├── LICENSE                                      # MIT 开源协议
-├── .gitignore
-├── references/
-│   ├── prompts-and-specs.md                     # 6 步流程 + 学参考视频风格的完整结构化提示词
-│   ├── story-and-scriptwriting.md               # 强剧情编剧法则：script.md、因果链、贯穿道具与静音测试
-│   ├── character-rig-and-hd-rendering.md        # SVG 分层骨骼 svgOrigin、高精像素与防模糊渲染铁律
-│   ├── styles-and-transitions.md                # 3 种高清代码画风实现规范 & 3 种转场策略详解
-│   └── qa-and-polish.md                         # 7 大常见毛病诊断修复手册 & 发布前检查清单
-└── scripts/
-    ├── analyze_audio.py                         # BPM / 节拍点 / 段落能量 / 最后重音检测 + 可选 Whisper 转写
-    └── qa_check.py                              # FFmpeg 响度(LUFS) / 静止帧差 / 歌词抽帧 / 拉普拉斯锐度质检
-```
-
----
+从仓库根目录运行 `python -m unittest discover -s tests` 测试门槛逻辑。安装审片工具另需 `python -m pip install opencv-python numpy pillow`。项目素材和审片证据建议存放在仓库外。
 
 ## 安装与使用
 
