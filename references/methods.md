@@ -18,3 +18,9 @@
 | [OpenKCC](https://github.com/nicholas-maltbie/OpenKCC/blob/main/Documentation/manual/kcc-design/foot-ik-design.md) | 10B | 借鉴支撑与释放的状态划分，二维求解器独立实现 |
 | [Pixel Art Animator](https://github.com/willibrandon/pixel-plugin/blob/main/skills/pixel-art-animator/SKILL.md) | 10B | 分动作标签、周期与帧时长检查 |
 | [Pixel Art Studio](https://github.com/Gamezxz/pixel-art-studio/blob/main/SKILL.md) | 07B | 色阶、透明边缘、像素簇及原尺寸复查 |
+
+| [Animation QC](https://github.com/fantianxin96/animation-sprite-skills/blob/main/animation-qc/SKILL.md) | 10F | 试片时序、抖动与漂移复看 |
+| [Character Animation Creator](https://github.com/tachikomared/character-animation-creator-skill/blob/main/SKILL.md) | 07C | 分尺寸独立绘制，锁定剪影 |
+| [Timing Principle Mastery](https://github.com/dylantarre/animation-principles/blob/main/skills/11-by-principle-focus/timing-principle-mastery/SKILL.md) | 05C | 对比停顿与情绪节奏 |
+| [Animation Principles](https://github.com/iart-ai/motion-skills/blob/master/skills/animation-principles/SKILL.md) | 09D | 动势、弧线和重量 |
+| [Pixel Art Sprite](https://github.com/halantown/skills/blob/main/pixel-art-sprite/SKILL.md) | 06C | 网格尺寸、轮廓和色块 |

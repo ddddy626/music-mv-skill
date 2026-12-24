@@ -1,20 +1,14 @@
 # 音乐mv (Music MV Agent Skill)
 
-主控调度 15 个可单独调用的制作模块。安装时保留整个仓库目录。可直接指定某个子目录里的 SKILL.md，也可以从[主控](SKILL.md)启动。兼容旧版脚本，默认本地转写。
+主控调度 29 个可单独调用的制作模块。安装时保留整个仓库目录。可直接指定某个子目录里的 SKILL.md，也可以从[主控](SKILL.md)启动。兼容旧版脚本，默认本地转写。
 
-## 架构与扩展位置
+## 制作架构
 
-![15 个制作模块、验收与待选扩展](references/MV-Architecture.svg)
+![29 个模块与验收](references/MV-Architecture.svg)
 
-[方法来源与接入位置](references/methods.md) · [步态检查](references/gait.md)
+[方法与来源](references/methods.md) · [角色动作导演](references/performance.md) · [步态检查](references/gait.md)
 
-图中绿色为已接入的专项模块。下列外部 Skill 仅供评估，未安装，也不会由主控自动调用。
-
-| 候选 | 接入位置 | 试用时要验证的问题 |
-|---|---|---|
-| [Animation QC](https://github.com/fantianxin96/animation-sprite-skills/blob/main/animation-qc/SKILL.md) | 10B 后，11 前 | 用带抖动的试片验证画面漂移，排除主动运镜 |
-| [Character Animation Creator](https://github.com/tachikomared/character-animation-creator-skill/blob/main/SKILL.md) | 07 到 07B | 同一角色分辨率变化后，轮廓、服饰和比例是否一致 |
-| [Timing Principle Mastery](https://github.com/dylantarre/animation-principles/blob/main/skills/11-by-principle-focus/timing-principle-mastery/SKILL.md) | 05B 规划，10 实现 | 同一表演改变停顿和反应速度，静音对比情绪差异 |
+五项候选方法已写入本地流程，无需安装第三方仓库。独立观众无法参与时必须标明自查。
 
 ## 制作顺序
 
@@ -26,14 +20,28 @@
 | [04 故事编写](./skills/04-story/SKILL.md) | script.md、按场次编号的事件表 |
 | [05 情绪与潜台词](./skills/05-subtext/SKILL.md) | beats.md，列出场次、秒数、欲望、掩饰、破绽、选择和结果 |
 | [05B 剧情动作指导](./skills/05b-action-direction/SKILL.md) | action-plan.json、动作因果表、静音走位草图 |
+| [05C 表演节奏设计](./skills/05c-timing/SKILL.md) | 情绪落点、反应间隔与停顿表 |
 | [06 角色外观设计](./skills/06-character-design/SKILL.md) | cast.md、三视图与黑色剪影对照、角色 ID 表 |
+| [06B 真人动作参考分析](./skills/06b-motion-reference/SKILL.md) | 参考来源、时间码、关节和接触表 |
+| [06C 高清角色像素化](./skills/06c-pixel-source/SKILL.md) | 色板、轮廓和像素精度规范 |
 | [07 像素角色绘制](./skills/07-sprite/SKILL.md) | character.js、像素网格或分层路径、cast.png 与动作测试图 |
 | [07B 像素角色精修](./skills/07b-pixel-finish/SKILL.md) | 精修前后对照、远中近三档角色、左右腿遮挡表 |
+| [07C 多尺寸角色一致性](./skills/07c-multiscale/SKILL.md) | 远中近景对照与锚点表 |
 | [08 场景环境设计](./skills/08-environment/SKILL.md) | sets.md、场景灰盒、分层背景及带角色比例的场景样图 |
+| [08B 空间比例监督](./skills/08b-scale/SKILL.md) | 人物、门、家具、地平线标尺图 |
 | [09 电影分镜导演](./skills/09-shot-direction/SKILL.md) | storyboard.md、cuts.json、全镜头草图 storyboard.png |
+| [09B 摄影机运动指导](./skills/09b-camera/SKILL.md) | 镜位、轨迹、焦点及安全区 |
+| [09C 角色动作指导导演](./skills/09c-performance-director/SKILL.md) | performance.json 与逐人试演表 |
+| [09D 动作力学与弧线](./skills/09d-motion-principles/SKILL.md) | 关节弧线、惯性与接触帧 |
 | [10 人物演绎与动作](./skills/10-acting/SKILL.md) | acting.json、每角色连续动作试片、关键姿势表 |
 | [10B 步态与动作真实性](./skills/10b-gait/SKILL.md) | steps.json、步态报告、正常及慢放样片 |
+| [10C 面部表情导演](./skills/10c-face/SKILL.md) | 目光、眉眼、嘴角与眨眼轨道 |
+| [10D 人物互动导演](./skills/10d-interaction/SKILL.md) | 接触点、道具归属与双人反应表 |
+| [10E 头发与服装动力学](./skills/10e-secondary/SKILL.md) | 风向、发梢、衣摆、挂件次级轨道 |
+| [10F 独立动画画面质检](./skills/10f-animation-qc/SKILL.md) | 动作序列、异常帧及修复清单 |
 | [11 代码动画与渲染](./skills/11-render/SKILL.md) | renderAt(t) 或等价帧函数、逐镜样帧、mv.mp4、qa_summary.json、repeats.json |
+| [11B 全片视觉连续性监督](./skills/11b-continuity/SKILL.md) | 跨镜对照、人物状态和道具台账 |
+| [11C 独立观众审片](./skills/11c-audience/SKILL.md) | 盲看记录、理解偏差和节奏问题 |
 | [12 审美与交付验收](./skills/12-aesthetic-review/SKILL.md) | review.json、按镜头组织的证据、decision.json 和返工记录 |
 
 ## 审美验收
@@ -129,3 +137,6 @@ python scripts/qa_check.py --video mv.mp4 --audio song.mp3 --srt lyrics.srt --ou
 [MIT](./LICENSE)
 
 含人物的项目须核对 05B 剧情动作与 07B 精修记录。普通侧面走跑按 [10B 步态规范](references/gait.md) 导出实际轨迹，审片时传入 --steps，未验证不得交付。
+
+
+细腻档采用原生高清合成与分景别绘制，禁止放大低分辨率角色充当高清。新作品先列禁用旧角色与道具。09C 按[角色动作导演规范](references/performance.md)逐人排演，10F 复核，11B–11C 与 12 对照成片。缺少真人参考或独立观众时不得声称完成相应实测。

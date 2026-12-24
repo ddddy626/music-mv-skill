@@ -24,3 +24,6 @@ description: 复核镜头、角色表演、画面证据、七项评分及技术�
 通过后才可标记为验收通过。
 
 含人物的项目须核对 05B 剧情动作与 07B 精修记录。普通侧面走跑按 [10B 步态规范](../../references/gait.md) 导出实际轨迹，审片时传入 --steps，未验证不得交付。
+
+
+逐镜 route 支持整个主控表。复核 09C 动作覆盖、10F 帧证据、11B 连续性和 11C 盲看来源。用 python scripts/check_performance.py performance.json cast.json 复查出场覆盖；脚本无法判断表演质量。

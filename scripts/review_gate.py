@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROUTES = ["01", "02", "03", "04", "05", "05B", "05C", "06", "06B", "06C", "07", "07B", "07C", "08", "08B", "09", "09B", "09C", "09D", "10", "10B", "10C", "10D", "10E", "10F", "11", "11B", "11C", "12"]
 RUBRIC = {
     "角色美术": (15, "06/07"),
     "场景美术": (20, "08"),
@@ -178,7 +179,7 @@ def evaluate(m, r, qa, repeat):
         require(note(item.get("observation")), "12", f"镜头 {key} 缺少可见证据")
         if item.get("pass") is not True:
             route = item.get("route")
-            if route not in [f"{i:02}" for i in range(1, 13)] + ["05B", "07B", "10B"]:
+            if route not in ROUTES:
                 route = "12"
             if item.get("pass") is None:
                 require(False, "12", f"镜头 {key} 尚未审阅")
