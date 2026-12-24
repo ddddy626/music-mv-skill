@@ -24,7 +24,7 @@ python scripts/review_gate.py check --video mv.mp4 --out review/v01
 ## 填写 review.json
 
 1. 填 reviewer、silent_story、sync_note 和 reference_note。后两项分别写音画观察、相对参考片或美术规范的具体差距。逐镜并排核对重复段，确认新事件和新构图后才能把 no_reuse 设为 true。
-2. shots 每个镜号填写 observation 和布尔 pass。失败时给出 route（两位阶段号）和 fix。示例：镜 18 手指盖住信封上的日期，人物的迟疑失去依据，退回 10 将拇指移至封口下方。空镜也检查视觉中心和叙事作用。
+2. shots 每个镜号填写 observation 和布尔 pass。失败时给出 route（01–12 或 05B、07B、10B）和 fix。示例：镜 18 手指盖住信封上的日期，人物的迟疑失去依据，退回 10 将拇指移至封口下方。空镜也检查视觉中心和叙事作用。
 3. actors 保持完整 shots 数组。逐角色在 continuity 描述检查的镜号、动作衔接、脚落点和道具归属，填 pass，失败填 fix。没有连续动作时检查单镜内的姿态变化。
 4. pairs 中逐组查看完整片段并给出 reason。确认误报填 distinct 为 true。实际复用、只换色或无法判断时不得通过。即使没有候选也要检查相似构图。
 5. scores 每项给 points（实际得分，支持小数）、shots（引用的整数镜号）、reason（观察到的细节与判断）、improvement（可以执行的建议）。不得用“通过”“不错”代替证据。

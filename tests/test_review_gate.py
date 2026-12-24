@@ -29,6 +29,15 @@ class ReviewTests(unittest.TestCase):
     def decision(self):
         return gate.evaluate(self.m, self.r, self.qa, self.rep)
 
+    def test_specialist_routes(self):
+        for route in ("05B", "07B", "10B", "10", "unknown", None):
+            with self.subTest(route=route):
+                self.r["shots"]["1"].update({"pass": False, "route": route, "fix": "重审"})
+                decision = self.decision()
+                self.assertFalse(decision["passed"])
+                expected = "12" if route in ("unknown", None) else route
+                self.assertEqual([issue["route"] for issue in decision["issues"]], [expected])
+
     def test_boundaries(self):
         for key, (maximum, _) in gate.RUBRIC.items():
             self.r["scores"][key]["points"] = maximum * .85

@@ -2,6 +2,20 @@
 
 主控调度 15 个可单独调用的制作模块。安装时保留整个仓库目录。可直接指定某个子目录里的 SKILL.md，也可以从[主控](SKILL.md)启动。兼容旧版脚本，默认本地转写。
 
+## 架构与扩展位置
+
+![15 个制作模块、验收与待选扩展](references/MV-Architecture.svg)
+
+[方法来源与接入位置](references/methods.md) · [步态检查](references/gait.md)
+
+图中绿色为已接入的专项模块。下列外部 Skill 仅供评估，未安装，也不会由主控自动调用。
+
+| 候选 | 接入位置 | 试用时要验证的问题 |
+|---|---|---|
+| [Animation QC](https://github.com/fantianxin96/animation-sprite-skills/blob/main/animation-qc/SKILL.md) | 10B 后，11 前 | 用带抖动的试片验证画面漂移，排除主动运镜 |
+| [Character Animation Creator](https://github.com/tachikomared/character-animation-creator-skill/blob/main/SKILL.md) | 07 到 07B | 同一角色分辨率变化后，轮廓、服饰和比例是否一致 |
+| [Timing Principle Mastery](https://github.com/dylantarre/animation-principles/blob/main/skills/11-by-principle-focus/timing-principle-mastery/SKILL.md) | 05B 规划，10 实现 | 同一表演改变停顿和反应速度，静音对比情绪差异 |
+
 ## 制作顺序
 
 | 独立 Skill | 产物 |

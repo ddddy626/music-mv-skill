@@ -178,7 +178,7 @@ def evaluate(m, r, qa, repeat):
         require(note(item.get("observation")), "12", f"镜头 {key} 缺少可见证据")
         if item.get("pass") is not True:
             route = item.get("route")
-            if route not in [f"{i:02}" for i in range(1, 13)]:
+            if route not in [f"{i:02}" for i in range(1, 13)] + ["05B", "07B", "10B"]:
                 route = "12"
             if item.get("pass") is None:
                 require(False, "12", f"镜头 {key} 尚未审阅")
