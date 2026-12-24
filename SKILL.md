@@ -18,11 +18,14 @@ description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负�
 | [03 美术总监](./skills/03-art-direction/SKILL.md) | ART_DIRECTION.md、关键段落色稿与小尺寸灰度对照 |
 | [04 故事编写](./skills/04-story/SKILL.md) | script.md、按场次编号的事件表 |
 | [05 情绪与潜台词](./skills/05-subtext/SKILL.md) | beats.md，列出场次、秒数、欲望、掩饰、破绽、选择和结果 |
+| [05B 剧情动作指导](./skills/05b-action-direction/SKILL.md) | action-plan.json、动作因果表、静音走位草图 |
 | [06 角色外观设计](./skills/06-character-design/SKILL.md) | cast.md、三视图与黑色剪影对照、角色 ID 表 |
 | [07 像素角色绘制](./skills/07-sprite/SKILL.md) | character.js、像素网格或分层路径、cast.png 与动作测试图 |
+| [07B 像素角色精修](./skills/07b-pixel-finish/SKILL.md) | 精修前后对照、远中近三档角色、左右腿遮挡表 |
 | [08 场景环境设计](./skills/08-environment/SKILL.md) | sets.md、场景灰盒、分层背景及带角色比例的场景样图 |
 | [09 电影分镜导演](./skills/09-shot-direction/SKILL.md) | storyboard.md、cuts.json、全镜头草图 storyboard.png |
 | [10 人物演绎与动作](./skills/10-acting/SKILL.md) | acting.json、每角色连续动作试片、关键姿势表 |
+| [10B 步态与动作真实性](./skills/10b-gait/SKILL.md) | steps.json、步态报告、正常及慢放样片 |
 | [11 代码动画与渲染](./skills/11-render/SKILL.md) | renderAt(t) 或等价帧函数、逐镜样帧、mv.mp4、qa_summary.json、repeats.json |
 | [12 审美与交付验收](./skills/12-aesthetic-review/SKILL.md) | review.json、按镜头组织的证据、decision.json 和返工记录 |
 
@@ -39,3 +42,5 @@ description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负�
 - 通过后交付视频与字幕，说明实际验证范围及残余限制。发布检查按[排错手册](references/qa-and-polish.md)和制作细则执行，不代替用户发布。
 
 [方法来源与适配说明](references/methods.md)
+
+含人物的项目须核对 05B 剧情动作与 07B 精修记录。普通侧面走跑按 [10B 步态规范](references/gait.md) 导出实际轨迹，审片时传入 --steps，未验证不得交付。

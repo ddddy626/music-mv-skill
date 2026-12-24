@@ -1,6 +1,6 @@
 # 方法来源与适配
 
-以下十个项目提供设计思路。仓库内的说明与检查代码独立编写，没有捆绑第三方 Skill、角色、示例或运行时。无需联网下载这些仓库。不继承外部的菜单、强制确认、作者机器路径或模型要求。
+以下项目提供设计思路。仓库内的说明与检查代码独立编写，没有捆绑第三方 Skill、角色、示例或运行时。无需联网下载这些仓库。不继承外部的菜单、强制确认、作者机器路径或模型要求。
 
 | 参考 | 落点 | 转化为本项目的动作 |
 |---|---|---|
@@ -14,3 +14,7 @@
 | [Narrative Shot Director](https://github.com/NielRoxon/cinematic-director-skills/blob/main/narrative-shot-director/SKILL.md) | 09 | 比较不同机位与前景遮挡，验证空间关系 |
 | [Animator's Survival Kit](https://github.com/sumyunq/custom_skills/blob/master/skills/animatorsSurvivalKit/SKILL.md) | 10 | 视线先行、动作重量、预备与余动 |
 | [Helios Cartoon Short](https://github.com/BintzGavin/helios/blob/main/skills/guided/cartoon-short/SKILL.md) | 10、11 | 时间定位、独立种子与逐帧可重现 |
+| [Storyboard Artist](https://github.com/wonsukchoi/domain-experts/blob/main/roles/storyboard-artist/SKILL.md) | 05B | 以动作变化和走位决定关键画面 |
+| [OpenKCC](https://github.com/nicholas-maltbie/OpenKCC/blob/main/Documentation/manual/kcc-design/foot-ik-design.md) | 10B | 借鉴支撑与释放的状态划分，二维求解器独立实现 |
+| [Pixel Art Animator](https://github.com/willibrandon/pixel-plugin/blob/main/skills/pixel-art-animator/SKILL.md) | 10B | 分动作标签、周期与帧时长检查 |
+| [Pixel Art Studio](https://github.com/Gamezxz/pixel-art-studio/blob/main/SKILL.md) | 07B | 色阶、透明边缘、像素簇及原尺寸复查 |

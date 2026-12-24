@@ -115,6 +115,15 @@ def template(manifest):
     }
 
 
+def attach_steps(out, manifest, source):
+    from check_gait import check
+    tracks = read(source)
+    report = check(tracks)
+    for name, data in (("steps.json", tracks), ("gait.json", report)):
+        write(out / name, data)
+        manifest["reports"][name] = digest(out / name)
+
+
 def prepare(args):
     out = args.out
     if out.exists() and any(out.iterdir()):
@@ -143,6 +152,8 @@ def prepare(args):
     manifest = {"video_sha256": start_hash, "cuts": cuts, "cast": cast, "frames": frames,
                 "subtitles": bool(args.srt), "pairs": pairs,
                 "reports": {p: digest(out / p) for p in ("qa/qa_summary.json", "repeats.json")}}
+    if getattr(args, "steps", None):
+        attach_steps(out, manifest, args.steps)
     write(out / "manifest.json", manifest)
     write(out / "review.json", template(manifest))
     print(f"审片包已生成，{len(cuts)} 镜、{len(cast)} 角色。待填写 review.json")
@@ -227,6 +238,13 @@ def verify(out, video):
     for name in ("qa/qa_summary.json", "repeats.json"):
         if digest(out / name) != m["reports"][name]:
             raise ValueError(f"报告已更改 {name}")
+    if "steps.json" in m["reports"] or "gait.json" in m["reports"]:
+        from check_gait import check
+        for name in ("steps.json", "gait.json"):
+            if digest(out / name) != m["reports"][name]:
+                raise ValueError("步态证据已更改")
+        if check(read(out / "steps.json")) != read(out / "gait.json"):
+            raise ValueError("步态报告不一致")
     return evaluate(m, read(out / "review.json"), read(out / "qa/qa_summary.json"),
                     read(out / "repeats.json"))
 
@@ -239,6 +257,7 @@ def main():
     prep.add_argument("--cast", required=True, type=Path)
     prep.add_argument("--audio", required=True, type=Path)
     prep.add_argument("--srt", type=Path)
+    prep.add_argument("--steps", type=Path)
     prep.add_argument("--ffmpeg")
     prep.add_argument("--crop", type=float, default=.84)
     check = sub.add_parser("check")
