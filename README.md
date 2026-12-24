@@ -8,8 +8,8 @@
 
 ## 核心特色
 
-- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕（Codex 默认集成 AccurateScribe 自动字幕）。
-- **严格 6 步交互式引导**：每一步先沟通确认再执行，绝不闷头跑完浪费时间与 Token。
+- **不限定模型**：兼容任意支持 Agent Skills 的编程助手与大模型（Antigravity、Claude Code、Codex、Cursor、Gemini CLI 等），启动后不询问模型，先检查已有音频和字幕（默认本地转写）。
+- **严格 6 步交互式引导**：默认逐步确认，也支持明确授权后全自动完成各阶段和质量检查。
 - **先立剧再分镜的强剧情叙事**：融合 `screenwriting-skills`、`drama-skills` 与 `ai-film-skills` 规范，新增 **4A 短剧剧本 (`script.md`) → 4B 因果分镜 (`storyboard.md`)**，强制「因此/但是」因果链、贯穿道具弧线、反应镜头与**静音测试（Mute Test）**，告别散装歌词插画。
 - **精细分层骨骼与高清防模糊引擎**：融合 `svg-character-animation`（`OpenMontageInc`）、`hyperframes` 与 `remotion` 规范，角色采用分层关节枢轴（`svgOrigin`）与次级摆动；严禁低分画布小数缩放、保证主角占屏比与原生 1080p / 高精整数倍像素锐度。
 - **开箱即用的辅助脚本**：内置音频 BPM / 节拍 / 段落结构分析脚本与成片 LUFS 响度 / 静止帧 / 歌词对齐 / **拉普拉斯锐度防模糊** 4 合 1 自动质检脚本。
@@ -23,7 +23,7 @@
 启动 Skill（检查歌曲与字幕）
    │
    ▼
-第 1 步：理解音乐 ──► 复用/AccurateScribe/Whisper 获取 lyrics.srt + 检索解读 + BPM/节拍 ──► song.md（确认）
+第 1 步：理解音乐 ──► 复用/本地 Whisper 获取 lyrics.srt + 检索解读 + BPM/节拍 ──► song.md（确认）
    │
    ▼
 第 2 步：定画风   ──► 3 种高清画风各出 1920×1080 样图（或解析 reference.mp4）            ──► 选定画风
@@ -106,13 +106,16 @@
 
 Agent 先检查歌曲和字幕，只询问缺失的素材。
 
-### Codex 自动生成字幕
+### 本地字幕与跨镜头去重
 
-连接 **AccurateScribe.ai – Transcribe** 后，Codex 在需要新字幕时自动打开字幕生成窗口。请在窗口内选择或拖入歌曲，插件无法直接读取聊天附件。生成完成后，可让 Codex 取回并保存为 `lyrics.srt`。窗口打不开时可使用 [AccurateScribe 网页](https://accuratescribe.ai/transcribe)。
+已有匹配 SRT 时直接复用。首次使用可在虚拟环境中执行以下命令，模型首次加载需要下载，音频留在本地。
 
-已有匹配字幕时默认复用。希望音频留在本机时，请指定“仅本地转写”。此时使用本地 Whisper。节拍分析和渲染仍需本地音频。
+```bash
+python -m pip install faster-whisper imageio-ffmpeg opencv-python numpy
+python scripts/local_srt.py song.mp3 --language zh --out lyrics.srt
+```
 
----
+用户明确要求全自动时，Agent 保留剧本与分镜检查，跳过中间审批。为重复歌词设计新事件和独立构图。渲染后运行 `python scripts/check_repeats.py mv.mp4 cuts.json`，用镜头起始秒数数组（如 `[0, 4.2, 10.7]`）检查非连续镜头。退出码 2 时查看 `repeats.json`，结合分镜总览人工复核。详见 [制作流程](SKILL.md)。
 
 ## 辅助脚本独立用法
 
