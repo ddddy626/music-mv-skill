@@ -18,7 +18,7 @@ require('fs').writeFileSync('steps.json',JSON.stringify(tracks))
 
 ```sh
 python scripts/check_gait.py steps.json
-python scripts/review_gate.py prepare --video mv.mp4 --audio song.mp3 --cuts cuts.json --cast cast.json --steps steps.json --out review
+python scripts/review_gate.py prepare --staging staging.json --video mv.mp4 --audio song.mp3 --cuts cuts.json --cast cast.json --steps steps.json --out review
 python scripts/review_gate.py check --video mv.mp4 --out review
 ```
 

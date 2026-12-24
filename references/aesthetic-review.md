@@ -15,7 +15,7 @@
 - 使用新版本目录，保留历次报告。不要把用户音频、画面或审片包提交到公共仓库。
 
 ```bash
-python scripts/review_gate.py prepare --video mv.mp4 --audio song.mp3 --srt lyrics.srt --cuts cuts.json --cast cast.json --out review/v01
+python scripts/review_gate.py prepare --staging staging.json --video mv.mp4 --audio song.mp3 --srt lyrics.srt --cuts cuts.json --cast cast.json --out review/v01
 python scripts/review_gate.py check --video mv.mp4 --out review/v01
 ```
 

@@ -106,7 +106,7 @@ def template(manifest):
     return {
         "video_sha256": manifest["video_sha256"], "reviewer": "", "silent_story": "",
         "no_reuse": None, "sync_note": "", "reference_note": "",
-        "shots": {key: {"pass": None, "observation": "", "fix": "", "route": ""}
+        "shots": {key: {"pass": None, "observation": "", "visual_check": "", "fix": "", "route": ""}
                   for key in manifest["frames"]},
         "actors": {name: {"pass": None, "shots": shots, "continuity": "", "fix": ""}
                    for name, shots in manifest["cast"].items()},
@@ -133,6 +133,10 @@ def prepare(args):
     video = args.video.resolve()
     start_hash = digest(video)
     cuts, cast = read(args.cuts), read(args.cast)
+    from check_staging import check as check_staging
+    staging = read(args.staging)
+    check_staging(staging, cast)
+    write(out / "staging.json", staging)
     frames = sample(video, cuts, cast, out)
     cmd = [sys.executable, str(HERE / "qa_check.py"), "--video", str(video),
            "--audio", str(args.audio), "--out-dir", str(out / "qa")]
@@ -153,6 +157,8 @@ def prepare(args):
     manifest = {"video_sha256": start_hash, "cuts": cuts, "cast": cast, "frames": frames,
                 "subtitles": bool(args.srt), "pairs": pairs,
                 "reports": {p: digest(out / p) for p in ("qa/qa_summary.json", "repeats.json")}}
+    manifest["staging"] = True
+    manifest["reports"]["staging.json"] = digest(out / "staging.json")
     if getattr(args, "steps", None):
         attach_steps(out, manifest, args.steps)
     write(out / "manifest.json", manifest)
@@ -171,6 +177,10 @@ def evaluate(m, r, qa, repeat):
     for key in ("reviewer", "silent_story", "sync_note", "reference_note"):
         require(note(r.get(key)), "12", f"缺少审片记录 {key}")
     require(r.get("no_reuse") is True, "08/09", "未确认全片无镜头复用")
+    if m.get("staging"):
+        for key in m["frames"]:
+            shot = r.get("shots", {}).get(key, {})
+            require(note(shot.get("visual_check")), "10F", f"镜头 {key} 缺少可见性与方向复核")
     expected = template(m)
     for group in ("shots", "actors", "pairs", "scores"):
         require(set(r.get(group, {})) == set(expected[group]), "12", f"{group} 条目不完整或多余")
@@ -239,6 +249,11 @@ def verify(out, video):
     for name in ("qa/qa_summary.json", "repeats.json"):
         if digest(out / name) != m["reports"][name]:
             raise ValueError(f"报告已更改 {name}")
+    if m.get("staging") or "staging.json" in m["reports"]:
+        from check_staging import check as check_staging
+        if digest(out / "staging.json") != m["reports"]["staging.json"]:
+            raise ValueError("调度证据已更改")
+        check_staging(read(out / "staging.json"), m["cast"])
     if "steps.json" in m["reports"] or "gait.json" in m["reports"]:
         from check_gait import check
         for name in ("steps.json", "gait.json"):
@@ -258,6 +273,7 @@ def main():
     prep.add_argument("--cast", required=True, type=Path)
     prep.add_argument("--audio", required=True, type=Path)
     prep.add_argument("--srt", type=Path)
+    prep.add_argument("--staging", required=True, type=Path)
     prep.add_argument("--steps", type=Path)
     prep.add_argument("--ffmpeg")
     prep.add_argument("--crop", type=float, default=.84)
