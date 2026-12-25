@@ -1,0 +1,18 @@
+{
+  "grid": [32, 48],
+  "neutralRowsInclusive": {"head": [4, 19], "torso": [20, 31], "legs": [32, 40], "shoes": [41, 43]},
+  "headWidth": 17,
+  "shoulderWidth": 14,
+  "outline": 1,
+  "eyeSize": [2, 4],
+  "eyeShift": 1,
+  "palette": {
+    "ink": "#19181D", "hair": "#302E33", "hairLight": "#49464A",
+    "brown": "#513C33", "brownLight": "#795A47",
+    "skin": "#FFF4E5", "skinShade": "#E8CDBA",
+    "cloth": "#29292F", "fold": "#414249", "trim": "#636576",
+    "shirt": "#EDE9DF", "accent": "#DEB975"
+  },
+  "sampling": "nearest",
+  "integerScale": true
+}
