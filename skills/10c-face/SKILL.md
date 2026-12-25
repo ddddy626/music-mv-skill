@@ -5,7 +5,7 @@ description: 用于音乐 MV 与角色动画的面部表情导演，可按镜头
 
 # 10C 面部表情导演
 
-先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+先按[八项画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
 
 默认以整颗竖点眼移位、短横闭眼和头肩表演替代独立瞳孔及眉峰细节。 见[角色画风与验收](../../references/pixel-cast.md)。
 

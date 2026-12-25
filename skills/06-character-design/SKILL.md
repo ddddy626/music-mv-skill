@@ -5,7 +5,7 @@ description: 确定人物形体、服饰、比例、剪影和辨识度。用于�
 
 # 06 角色外观设计
 
-先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+先按[八项画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
 
 默认以 2.5 头身、短躯干和完整四肢设计，定稿时锁定眼位与手脚尺寸。 见[角色画风与验收](../../references/pixel-cast.md)。
 

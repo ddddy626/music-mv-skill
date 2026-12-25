@@ -5,7 +5,7 @@ description: 确定整片画风、色彩脚本、光线与视觉层级。用于�
 
 # 03 美术总监
 
-先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+先按[八项画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
 
 默认按参考图采用低饱和大头全身像素人物，背景与构图单独设计。 见[角色画风与验收](../../references/pixel-cast.md)。
 
@@ -14,6 +14,8 @@ description: 确定整片画风、色彩脚本、光线与视觉层级。用于�
 - 输入为song.md、style.md、已有画风约束。
 - 交付ART_DIRECTION.md、关键段落色稿与小尺寸灰度对照。
 - 路径约定见[主控](../../SKILL.md)。单独执行时只处理本环节，沿用已有项目约束，缺失信息不得伪造。
+
+选择环境 08 时按[田园像素场景规范](../../references/valley-environment.md)执行。独立核对环境叙事，不覆盖人物设置。
 
 ## 执行
 

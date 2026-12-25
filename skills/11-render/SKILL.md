@@ -5,7 +5,7 @@ description: 实现可重放的时间驱动动画和本地高清编码。用于�
 
 # 11 代码动画与渲染
 
-先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+先按[八项画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
 
 默认角色层使用整数落点、最近邻整数倍合成，禁用线性过滤和边缘柔化。 见[角色画风与验收](../../references/pixel-cast.md)。
 

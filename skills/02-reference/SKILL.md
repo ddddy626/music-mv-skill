@@ -5,7 +5,7 @@ description: 分析参考片的美术、动作节奏、景别和转场。用于�
 
 # 02 参考视频拆解
 
-先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。新作尚未指定时完整列出七项并等待用户选择。记录到 style.md 后进入 03。
+先按[八项画风菜单](../../references/styles-and-transitions.md)核对选择。新作尚未指定时完整列出八项并等待用户选择。记录到 style.md 后进入 03。
 
 ## 输入与产物
 
