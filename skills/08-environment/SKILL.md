@@ -5,6 +5,8 @@ description: 为每个场景建立空间关系、材质层次和环境叙事。�
 
 # 08 场景环境设计
 
+先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+
 ## 输入与产物
 
 - 输入为ART_DIRECTION.md、角色基准高度、事件与道具状态。

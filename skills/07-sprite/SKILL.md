@@ -5,6 +5,8 @@ description: 生成可复用角色网格、调色板、表情和分层锚点。�
 
 # 07 像素角色绘制
 
+先按[七种画风菜单](../../references/styles-and-transitions.md)核对选择。读取 style.md，按选中项的画法、动态与验收点执行。下文像素专属要求仅用于 01 或明确指定的像素层。
+
 默认加载 references/pixel-cast.json，保持竖点眼、独立手块与一格阶梯轮廓。 见[角色画风与验收](../../references/pixel-cast.md)。
 
 ## 输入与产物
