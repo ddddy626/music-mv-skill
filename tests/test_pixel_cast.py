@@ -27,7 +27,7 @@ class PixelCastTest(unittest.TestCase):
         self.assertTrue(self.spec["integerScale"])
         self.assertEqual(self.spec["sampling"], "nearest")
         self.assertEqual(self.spec["outline"], 1)
-        self.assertLess(*self.spec["eyeSize"])
+        self.assertEqual(self.spec["eyeSize"], [2, 2])
         for color in self.spec["palette"].values():
             self.assertRegex(color, r"^#[a-fA-F0-9]{6}$")
         for stage in ("03","06","06c","07","07b","07c","10c","11","12"):

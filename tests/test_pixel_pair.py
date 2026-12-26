@@ -14,7 +14,7 @@ class PixelPairTest(unittest.TestCase):
                     self.assertEqual(a.getbbox()[1::2], (4+2*small,44))
                     for x in (13,18):
                         y = 13+2*small
-                        self.assertEqual(a.crop((x,y,x+2,y+3)).getcolors(), [(6,ink+(255,))])
+                        self.assertEqual(a.crop((x,y,x+2,y+2)).getcolors(), [(4,ink+(255,))])
                         self.assertNotEqual(a.getpixel((x,y-1))[:3], ink)
                     self.assertEqual(enlarge(a,6).size,(192,288))
                     self.assertEqual(sprite(hair,reach,left=True,petite=small).getbbox()[3],44)
@@ -24,9 +24,9 @@ class PixelPairTest(unittest.TestCase):
         closed = sprite(blink=True)
         ink = ImageColor.getrgb(COLORS["k"]) + (255,)
         for x in (13, 18):
-            self.assertEqual(closed.getpixel((x, 15)), ink)
-            self.assertNotEqual(closed.getpixel((x, 14)), ink)
-            self.assertNotEqual(sprite().getpixel((x, 16)), ink)
+            self.assertEqual(closed.getpixel((x, 14)), ink)
+            self.assertNotEqual(closed.getpixel((x, 13)), ink)
+            self.assertNotEqual(sprite().getpixel((x, 15)), ink)
         scene = campus()
         self.assertEqual(scene.size, (192, 108))
         self.assertEqual(enlarge(scene, 10).size, (1920, 1080))
