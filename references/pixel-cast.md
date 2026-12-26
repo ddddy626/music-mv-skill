@@ -2,6 +2,20 @@
 
 默认用于新绘制的像素 MV 人物。创作者指定其他画风时按其要求执行，已有角色在明确要求重绘时才改。只取人物造型特征。手机黑边、标题、字幕框、爱心、警示图标、背景和服装剧情均不随画风导入。
 
+## 可执行母版
+
+在项目输出目录用 Python 3 和 Pillow 运行 [pixel_pair.py](../scripts/pixel_pair.py)，生成 PixelPair.png。06、07 和 12 使用同一张图做外观对照。将脚本所在目录加入模块搜索路径后生成透明人物层。
+
+```python
+from pixel_pair import sprite, enlarge
+boy = enlarge(sprite(reach=True), 6)
+girl = enlarge(sprite(long_hair=True, reach=True, left=True, petite=True), 6)
+```
+
+短发夹克和棕色长发短裙是示例组合。按角色设定替换发块、服装和道具。保留方块手、象牙白脸、无高光竖眼和独立鞋底。left 切换朝向，非对称标志另行校正。blink 控制闭眼，reach 是递接姿态，长发示例持笔。走跑和转身需另绘动作帧。
+
+同景深两人共用一个整数倍率。petite 在小腿缩短两格，鞋底仍在第 43 行。960×540 场景可先用 5 或 6 倍，再整幅最近邻放大两倍。检查双眼没有连入刘海、长发不盖住手、足底同线、道具与握点接触。即使背景使用 08 高精度田园环境，人物仍保留原有逻辑格和竖眼。
+
 ## 母版与表演
 
 以下尺寸是依照参考观感选定的制作起点，单位为逻辑像素。角色设计前读取 [pixel-cast.json](pixel-cast.json)。在 cast.md 记录角色各自的头宽、身高、色板、发型和服装识别点。
