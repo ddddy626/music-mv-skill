@@ -4,7 +4,7 @@
   "headWidth": 17,
   "shoulderWidth": 14,
   "outline": 1,
-  "eyeSize": [2, 4],
+  "eyeSize": [2, 3],
   "eyeShift": 1,
   "palette": {
     "ink": "#19181D", "hair": "#302E33", "hairLight": "#49464A",
