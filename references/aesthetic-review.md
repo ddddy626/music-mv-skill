@@ -15,11 +15,11 @@
 - 使用新版本目录，保留历次报告。不要把用户音频、画面或审片包提交到公共仓库。
 
 ```bash
-python scripts/review_gate.py prepare --staging staging.json --video mv.mp4 --audio song.mp3 --srt lyrics.srt --cuts cuts.json --cast cast.json --out review/v01
+python scripts/review_gate.py prepare --staging staging.json --video mv.mp4 --audio song.mp3 --srt lyrics.srt --lyrics-map lyrics-map.json --cuts cuts.json --cast cast.json --out review/v01
 python scripts/review_gate.py check --video mv.mp4 --out review/v01
 ```
 
-两条命令之间必须审片并填写 `review/v01/review.json`。不带字幕的作品省略 `--srt`。可用 `--ffmpeg` 指定程序路径。默认查重保留画面上方 84%，按字幕位置调整 `--crop`。prepare 会运行 qa_check.py 和 check_repeats.py，并提取各镜头 10%、50%、90% 三个位置的原画面对照图。极短镜头可能只有一帧，另看切点前后。manifest.json 保存视频、镜号、时间、证据图和技术报告的摘要。源素材、镜头表或演员表更改后使用新目录重跑。
+两条命令之间必须审片并填写 `review/v01/review.json`。有歌词但不烧字幕时用 --lyric-source lyrics.srt 替代 --srt。纯器乐才省略时间轴和映射。旧包仅能按原证据复验。可用 `--ffmpeg` 指定程序路径。默认查重保留画面上方 84%，按字幕位置调整 `--crop`。prepare 会运行 qa_check.py 和 check_repeats.py，并提取各镜头 10%、50%、90% 三个位置的原画面对照图。极短镜头可能只有一帧，另看切点前后。manifest.json 保存视频、镜号、时间、证据图和技术报告的摘要。源素材、镜头表或演员表更改后使用新目录重跑。
 
 ## 填写 review.json
 

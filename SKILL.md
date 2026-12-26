@@ -1,14 +1,16 @@
 ---
 name: 音乐mv
-description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负责从音频分析、剧本、美术和表演到高清渲染、逐镜审美验收。支持分阶段确认或授权后全自动执行。
+description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负责从音频分析、歌词理解、歌词叙事、美术和表演到高清渲染、逐镜审美验收。支持分阶段确认或授权后全自动执行。
 ---
 
 # 音乐 MV 主控
 
-**新作先问题材，再问画风。** 未指定画风时展示[八项画风菜单](references/styles-and-transitions.md)并等待选择，全自动也不跳过。已有明确选择、返修沿用或明确委托代选时直接记录。只在选用像素人物时启用原像素规范。08 只设置故事环境。可回复“角色 01，环境 08”。单选 08 时保留已定人物画风，人物未定且需要绘制时只追问“人物想用哪种画风？可选 01–07 或自定义。”纯环境镜头无需追问。其他画风已明确时不额外强制选择环境。
+先核对音频与逐句时间轴。01 提炼整曲语义，04 从语义推导事件，09 回填镜号，12 核对歌词与成片。默认仅显示同步歌词，前奏和间奏不加字，不叠剧情对白、日期或片名。详见[歌词到镜头](references/story-and-scriptwriting.md)。
+
+**新作先读歌词，再问画风。** 未指定画风时展示[八项画风菜单](references/styles-and-transitions.md)并等待选择，全自动也不跳过。已有明确选择、返修沿用或明确委托代选时直接记录。只在选用像素人物时启用原像素规范。08 只设置故事环境。可回复“角色 01，环境 08”。单选 08 时保留已定人物画风，人物未定且需要绘制时只追问“人物想用哪种画风？可选 01–07 或自定义。”纯环境镜头无需追问。其他画风已明确时不额外强制选择环境。
 
 
-题材由创作者提供。新作缺题材时先问，不能从歌曲自行决定，即使全自动也一样。明确授权代选或返修已有作品时记录依据。人物默认完整全身，必须复核双臂实际可见、脚底、主体朝向与位移。执行[调度与可见性规范](references/staging.md)，新审片必须提供 --staging staging.json。
+有歌词的新作从歌词推导故事，不索要题材或个人经历。用户主动给出的事实与禁区优先。人物默认完整全身，必须复核双臂实际可见、脚底、主体朝向与位移。执行[调度与可见性规范](references/staging.md)，新审片必须提供 --staging staging.json。
 
 先核对用户已给的音频、参考片、字幕、画幅、版本和审核偏好。复用匹配素材，不询问 AI 模型。不上传用户音频到外部服务，除非用户明确选择该服务。缺少音频时只询问必要输入。没有参考片也能制作。
 
@@ -21,7 +23,7 @@ description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负�
 | [01 音乐分析与字幕](./skills/01-music/SKILL.md) | song.md、lyrics.srt、节拍与段落时间表 |
 | [02 参考视频拆解](./skills/02-reference/SKILL.md) | style.md、分时段接触表或无视频时的风格假设 |
 | [03 美术总监](./skills/03-art-direction/SKILL.md) | ART_DIRECTION.md、关键段落色稿与小尺寸灰度对照 |
-| [04 故事编写](./skills/04-story/SKILL.md) | script.md、按场次编号的事件表 |
+| [04 歌词理解与叙事](./skills/04-story/SKILL.md) | lyrics-map.json、由歌词推导的 script.md |
 | [05 情绪与潜台词](./skills/05-subtext/SKILL.md) | beats.md，列出场次、秒数、欲望、掩饰、破绽、选择和结果 |
 | [05B 剧情动作指导](./skills/05b-action-direction/SKILL.md) | action-plan.json、动作因果表、静音走位草图 |
 | [05C 表演节奏设计](./skills/05c-timing/SKILL.md) | 情绪落点、反应间隔与停顿表 |
@@ -55,7 +57,7 @@ description: 制作代码驱动的音乐 MV、像素动画和叙事短片，负�
 ## 制作与返工约束
 
 - 01–03 按[原有制作细则](references/production-details.md)核对音乐和参考，[画风手册](references/styles-and-transitions.md)确定画法，先定明暗层次再加细节。
-- 04–05 按[剧本规范](references/story-and-scriptwriting.md)确定事件和潜台词。剧本影响色稿时同步 03。06–08 执行[角色骨骼与高清规范](references/character-rig-and-hd-rendering.md)。默认代码绘制，混合素材需遵从用户偏好。
+- 04–05 按[歌词理解规范](references/story-and-scriptwriting.md)确定事件和潜台词。剧本影响色稿时同步 03。06–08 执行[角色骨骼与高清规范](references/character-rig-and-hd-rendering.md)。默认代码绘制，混合素材需遵从用户偏好。
 - 09–10 核对静音复述、每镜首中尾、角色朝向、道具归属和重复副歌的新事件。禁止用旧画面换色、裁切、镜像或倒放填时长。11 按[制作细则](references/production-details.md)中 5A、5B 编码并执行原有质检。[旧提示词](references/prompts-and-specs.md)仅供对应阶段参考。
 - 12 是独立交付门槛。执行[审美验收](references/aesthetic-review.md)，技术合格不自动产生审美分数。低分按报告退回对应模块，修改上游时重做受影响的下游产物。保留旧版本，重新抽帧和验收。不得把待评或失败版本称为成品。
 - 通过后交付视频与字幕，说明实际验证范围及残余限制。发布检查按[排错手册](references/qa-and-polish.md)和制作细则执行，不代替用户发布。

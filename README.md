@@ -1,6 +1,8 @@
 # 音乐mv (Music MV Agent Skill)
 
-**新作先问题材，再问画风。** 未指定画风时展示[八项画风菜单](references/styles-and-transitions.md)并等待选择，全自动也不跳过。已有明确选择、返修沿用或明确委托代选时直接记录。只在选用像素人物时启用原像素规范。
+先核对音频与逐句时间轴。01 提炼整曲语义，04 从语义推导事件，09 回填镜号，12 核对歌词与成片。默认仅显示同步歌词，前奏和间奏不加字，不叠剧情对白、日期或片名。详见[歌词到镜头](references/story-and-scriptwriting.md)。
+
+**新作先读歌词，再问画风。** 未指定画风时展示[八项画风菜单](references/styles-and-transitions.md)并等待选择，全自动也不跳过。已有明确选择、返修沿用或明确委托代选时直接记录。只在选用像素人物时启用原像素规范。
 
 - 01 像素游戏 RPG 风 · 怀旧游戏感，像素小人、对话框与节拍判定
 - 02 纸艺拼贴绘本 · 手剪白边、旧报纸、胶带与碎片拼合
@@ -16,7 +18,7 @@
 
 主控调度 29 个可单独调用的制作模块。安装时保留整个仓库目录。可直接指定某个子目录里的 SKILL.md，也可以从[主控](SKILL.md)启动。兼容旧版脚本，默认本地转写。
 
-题材由创作者提供。新作缺题材时先问，不能从歌曲自行决定，即使全自动也一样。明确授权代选或返修已有作品时记录依据。人物默认完整全身，必须复核双臂实际可见、脚底、主体朝向与位移。执行[调度与可见性规范](references/staging.md)，新审片必须提供 --staging staging.json。
+有歌词的新作从歌词推导故事，不索要题材或个人经历。用户主动给出的事实与禁区优先。人物默认完整全身，必须复核双臂实际可见、脚底、主体朝向与位移。执行[调度与可见性规范](references/staging.md)，新审片必须提供 --staging staging.json。
 
 ## 制作架构
 
@@ -33,7 +35,7 @@
 | [01 音乐分析与字幕](./skills/01-music/SKILL.md) | song.md、lyrics.srt、节拍与段落时间表 |
 | [02 参考视频拆解](./skills/02-reference/SKILL.md) | style.md、分时段接触表或无视频时的风格假设 |
 | [03 美术总监](./skills/03-art-direction/SKILL.md) | ART_DIRECTION.md、关键段落色稿与小尺寸灰度对照 |
-| [04 故事编写](./skills/04-story/SKILL.md) | script.md、按场次编号的事件表 |
+| [04 歌词理解与叙事](./skills/04-story/SKILL.md) | lyrics-map.json、由歌词推导的 script.md |
 | [05 情绪与潜台词](./skills/05-subtext/SKILL.md) | beats.md，列出场次、秒数、欲望、掩饰、破绽、选择和结果 |
 | [05B 剧情动作指导](./skills/05b-action-direction/SKILL.md) | action-plan.json、动作因果表、静音走位草图 |
 | [05C 表演节奏设计](./skills/05c-timing/SKILL.md) | 情绪落点、反应间隔与停顿表 |

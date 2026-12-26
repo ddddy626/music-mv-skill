@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 def topic(brief):
-    if brief.get("source") not in ("creator", "revision"):
-        raise ValueError("题材必须由创作者提供，或明确沿用待修订的原作")
+    if brief.get("source") not in ("creator", "revision", "lyrics", "instrumental"):
+        raise ValueError("来源须为歌词、纯器乐、创作者设定或已有作品")
     if not isinstance(brief.get("value"), str) or not brief["value"].strip():
         raise ValueError("缺少题材")
 

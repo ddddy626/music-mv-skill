@@ -97,7 +97,7 @@ def sample(video, cuts, cast, out):
                 raise ValueError("证据编码失败")
             path.write_bytes(buf.tobytes())
             frames[str(i)] = {"times": positions, "file": path.name, "sha256": digest(path)}
-        return frames
+        return frames, duration
     finally:
         cap.release()
 
@@ -137,7 +137,16 @@ def prepare(args):
     staging = read(args.staging)
     check_staging(staging, cast)
     write(out / "staging.json", staging)
-    frames = sample(video, cuts, cast, out)
+    frames, duration = sample(video, cuts, cast, out)
+    source = args.srt or args.lyric_source
+    if source or args.lyrics_map or staging["theme"]["source"] == "lyrics":
+        if not source or not args.lyrics_map:
+            raise ValueError("歌词项目需提供 --lyrics-map 和 --srt 或 --lyric-source")
+        from check_lyrics import check as check_lyrics
+        mapping = read(args.lyrics_map)
+        check_lyrics(mapping, source, cuts, duration)
+        write(out / "lyrics-map.json", mapping)
+        (out / "lyrics.srt").write_bytes(source.read_bytes())
     cmd = [sys.executable, str(HERE / "qa_check.py"), "--video", str(video),
            "--audio", str(args.audio), "--out-dir", str(out / "qa")]
     if args.ffmpeg:
@@ -157,6 +166,10 @@ def prepare(args):
     manifest = {"video_sha256": start_hash, "cuts": cuts, "cast": cast, "frames": frames,
                 "subtitles": bool(args.srt), "pairs": pairs,
                 "reports": {p: digest(out / p) for p in ("qa/qa_summary.json", "repeats.json")}}
+    if source:
+        manifest["lyric_duration"] = duration
+        for name in ("lyrics-map.json", "lyrics.srt"):
+            manifest["reports"][name] = digest(out / name)
     manifest["staging"] = True
     manifest["reports"]["staging.json"] = digest(out / "staging.json")
     if getattr(args, "steps", None):
@@ -254,6 +267,14 @@ def verify(out, video):
         if digest(out / "staging.json") != m["reports"]["staging.json"]:
             raise ValueError("调度证据已更改")
         check_staging(read(out / "staging.json"), m["cast"])
+        if read(out / "staging.json")["theme"]["source"] == "lyrics" and "lyric_duration" not in m:
+            raise ValueError("缺少歌词映射")
+    if "lyric_duration" in m or "lyrics-map.json" in m["reports"]:
+        from check_lyrics import check as check_lyrics
+        for name in ("lyrics-map.json", "lyrics.srt"):
+            if digest(out / name) != m["reports"][name]:
+                raise ValueError("歌词证据已更改")
+        check_lyrics(read(out / "lyrics-map.json"), out / "lyrics.srt", m["cuts"], m["lyric_duration"])
     if "steps.json" in m["reports"] or "gait.json" in m["reports"]:
         from check_gait import check
         for name in ("steps.json", "gait.json"):
@@ -272,7 +293,10 @@ def main():
     prep.add_argument("--cuts", required=True, type=Path)
     prep.add_argument("--cast", required=True, type=Path)
     prep.add_argument("--audio", required=True, type=Path)
-    prep.add_argument("--srt", type=Path)
+    source = prep.add_mutually_exclusive_group()
+    source.add_argument("--srt", type=Path)
+    source.add_argument("--lyric-source", type=Path)
+    prep.add_argument("--lyrics-map", type=Path)
     prep.add_argument("--staging", required=True, type=Path)
     prep.add_argument("--steps", type=Path)
     prep.add_argument("--ffmpeg")

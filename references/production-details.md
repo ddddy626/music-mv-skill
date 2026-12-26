@@ -37,10 +37,7 @@
 
 ## 第 3 步：画角色（精细分层骨骼与防漂移角色资产）
 
-用户确认画风后，向用户提问并收集主角设定：
-1. 主角有几个？（单主角 / 双主角，多主角需写清外观与配色区分方式）
-2. 主角是什么形象？（如精细矢量插画小人、高精像素小人、小动物等，以及发型、服装与标志配饰）
-3. 故事里主要会用到哪些**核心情绪表情**（如开心、害羞、难过、委屈落泪、震惊等）和**贯穿道具**？
+从歌词中的说话者、关系和动作推导最少角色。用户有设定则沿用，缺少时不发角色或故事问卷。
 
 拿到设定后，严格按 [character-rig-and-hd-rendering.md](character-rig-and-hd-rendering.md)（融合 `svg-character-animation` 分层骨骼与高清规范）执行：
 1. 将角色封装为独立代码模块 `character.js`（支持原生 1080p SVG 分层 `<g>` + 稳定 `svgOrigin` 关节枢轴，或高精像素 `≥32×48` 逻辑像素规格），提供统一绘制接口，参数至少包含：**朝向、表情、动作、眼神方向、可选道具/配饰、帧进度**；
@@ -57,26 +54,14 @@
 
 ---
 
-## 第 4 步：先写故事剧本，再拆可视化分镜与转场
+## 第 4 步：从歌词推导分镜
 
-> **严禁跳过剧本直接把每句歌词画成散装插图！** 本步融合 `screenwriting-skills`、`drama-skills` 与 `ai-film-skills` 工作流，拆分为 **4A 立剧本 (`script.md`) → 4B 拆因果分镜 (`storyboard.md`)**，详细法则见 [story-and-scriptwriting.md](story-and-scriptwriting.md)。
+### 4A. 歌词理解
 
-编写剧本时按需确认：
-1. **核心故事与贯穿道具**：你想讲一个什么具体事件？（若暂无灵感，先结合 `song.md` 提出 2–3 个带明确冲突与贯穿道具的短剧大纲供挑选）
-2. **抽象歌词理解**：歌词里哪些抽象/意境句子需要按你的特定想法来演？
-3. **情绪基调与转场偏好**：希望「情感起伏、结尾留余味」还是「节奏轻快」？转场偏好 **一镜到底 / 卡点切换 / 拼贴快切** 哪一种（或由 Agent 推荐）？
-
-### 4A. 先产出短剧剧本 `script.md`（暂停确认）
-拿到回答后，先输出 `script.md`：
-1. **一句话故事核（Logline）**：写清「谁、因什么触发事件、想达成什么、遇到什么阻碍、最后如何收尾」；
-2. **贯穿道具弧线（Motif Prop Arc）**：选定 1–2 件核心道具（如围巾/电影票/礼盒），写明它在「建置 → 冲突 → 高潮 → 结尾回收」4 处的状态变化；
-3. **五节点戏剧结构**：建置与期待 → 触发事件 → 回忆与现实拉扯 → 最低谷 → 抉择与首尾呼应；
-4. **因果链检查**：相邻情节必须用「**因此 / 但是**」推进，禁止「然后又画了一张图」的散装罗列。
-
-**暂停（4A）**：请用户确认故事主线与情感节点后再拆镜头。
+按[歌词理解规范](story-and-scriptwriting.md)逐段释义并推导连续行动，交付 lyrics-map.json 与 script.md。脚本由歌词映射生成，无独立故事征集与确认。
 
 ### 4B. 再产出因果分镜与转场 `storyboard.md`（通过静音测试后暂停确认）
-剧本确认后，优先按 **HyperFrames** 工程流程（无 HyperFrames 时自动采用等效 HTML/SVG/Canvas + GSAP/帧驱动工程）输出 `storyboard.md`：
+歌词映射完成后，优先按 **HyperFrames** 工程流程（无 HyperFrames 时自动采用等效 HTML/SVG/Canvas + GSAP/帧驱动工程）输出 `storyboard.md`：
 1. 以 `lyrics.srt` 时间轴和 `song.md` 节拍点为基准，将 `script.md` 的连续事件落到具体镜头；
 2. 每个镜头强制写明：**起止时间、对应歌词、承接上镜因果（Why）、镜头内事件变化（起点状态 → 终点状态）、场景与光线色调、景别与单一缓动运镜、角色具体表演动作/表情/道具变化、以及衔接下一镜的具体转场方式**；
 3. 重要冲突节点必须使用**「刺激源（看见什么）→ 反应特写（表情/手部微动作）→ 行动抉择」**的影视调度，且保持情绪定格时间（Hold）让观众看懂；
@@ -148,7 +133,7 @@
 ## 配套参考文档与工具脚本
 
 - 完整分步提示词模板与规格：[references/prompts-and-specs.md](prompts-and-specs.md)
-- 强剧情编剧与可视化叙事规范（集成 `screenwriting-skills` / `drama-skills` / `ai-film-skills`）：[references/story-and-scriptwriting.md](story-and-scriptwriting.md)
+- 歌词理解与镜头对应规范：[references/story-and-scriptwriting.md](story-and-scriptwriting.md)
 - 精细角色骨骼绘制与高清防模糊规范（集成 `svg-character-animation` / `hyperframes` / `remotion`）：[references/character-rig-and-hd-rendering.md](character-rig-and-hd-rendering.md)
 - 画风实现与转场参考手册：[references/styles-and-transitions.md](styles-and-transitions.md)
 - 成片 7 大毛病排查与发布清单：[references/qa-and-polish.md](qa-and-polish.md)
